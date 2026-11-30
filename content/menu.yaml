@@ -70,7 +70,7 @@ intro:
     Everything behind the bar is on this list — and if something looks
     off, just ask us at the bar.
 
-updated: '2026-11-23'
+updated: '2026-11-30'
 
 items:
   # ------------------------------------------------------------------
@@ -111,16 +111,6 @@ items:
     note: Met een bon van Guido Gids twee voor de prijs van één.
     noteEn: Two for the price of one with a Guido Gids voucher.
     image: '/images/menu/piraat-1-1.jpg'
-    tags: [promo]
-  - id: saison-dupont-dry-hop-promo
-    name: 'Saison Dupont Dry Hop PROMO'
-    category: promo
-    price: 4.50
-    tags: [promo]
-  - id: special-aperoplankje-21-11
-    name: 'Special Aperoplankje 21/11'
-    category: promo
-    price: 17.50
     tags: [promo]
 
   # ------------------------------------------------------------------
@@ -705,16 +695,6 @@ items:
     category: alcoholvrij
     price: 10.00
     tags: [alcoholvrij]
-  - id: 0-0-delirio
-    name: '0,0 Delirio'
-    category: alcoholvrij
-    price: 5.00
-    tags: [alcoholvrij]
-  - id: 0-0-verzet-unplugged
-    name: '0,0 Verzet Unplugged'
-    category: alcoholvrij
-    price: 5.00
-    tags: [alcoholvrij]
 
   # ------------------------------------------------------------------
   # FRISDRANK — flesjes, sapjes en tonics
@@ -902,10 +882,6 @@ items:
     price: 4.00
   - id: verse-munt-thee
     name: Verse Munt Thee
-    category: warm
-    price: 3.00
-  - id: groene-citroen-thee
-    name: Groene Citroen Thee
     category: warm
     price: 3.00
   - id: groene-lindebloesem-thee
