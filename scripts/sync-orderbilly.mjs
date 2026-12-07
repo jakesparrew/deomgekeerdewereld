@@ -249,14 +249,18 @@ async function main() {
   const updates = new Map();
 
   // Het bier van de maand heet op OrderBilly "BVDM <naam>", "Bier van de maand: <naam>"
-  // of "Bier VD Maand: <naam>".
+  // of "Bier VD Maand: <naam>", en soms achteraan: "<naam> BVDM".
   let bvdm;
   let bvdmKey;
   for (const [key, p] of products) {
-    if (/^(bvdm|bier (van de|vd) maand)\s/.test(key)) {
+    if (/^(bvdm|bier (van de|vd) maand)\s|\sbvdm$/.test(key)) {
       bvdmKey = key;
       bvdm = {
-        name: cleanName(p.raw.replace(/^\s*\**\s*(bvdm|bier\s+(van\s+de|vd)\s+maand)\s*:?\s*/i, '')).name,
+        name: cleanName(
+          p.raw
+            .replace(/^\s*\**\s*(bvdm|bier\s+(van\s+de|vd)\s+maand)\s*:?\s*/i, '')
+            .replace(/\s*[-:]?\s*bvdm\s*$/i, ''),
+        ).name,
         price: p.price,
       };
       matchedKeys.add(key);
