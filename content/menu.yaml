@@ -1162,12 +1162,11 @@ items:
     name: 'Dark & Stormy Grapefruit'
     category: cocktails
     price: 9.50
-  - id: cocktail-vd-maand-peartini
-    name: 'Cocktail VD Maand: Peartini'
+  - id: cocktail-vd-maand-spaanse-choco
+    name: 'Cocktail VD Maand: Spaanse Choco'
     category: cocktails
     price: 10.00
-    orderbilly: 'Cocktail VD Maand : Peartini'
-    image: '/images/menu/cocktail-vd-maand-peartini.jpg'
+    orderbilly: 'Cocktail VD Maand : Spaanse Choco'
     tags: [favo, suggestie]
   - id: jameson-ginger-ale
     name: 'Jameson Ginger Ale'
