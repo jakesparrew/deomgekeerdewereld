@@ -126,6 +126,8 @@ async function fetchOrderBilly() {
   for (const id of eventIds) {
     const { data } = await getJson(`${API}/events/${id}/menu`);
     for (const p of (data?.spotlights ?? []).flatMap((s) => s.products ?? [])) {
+      // Wat in OrderBilly uit staat ("In stock" af), is geen suggestie.
+      if (p.is_available === false) continue;
       const key = norm(p.name);
       if (!spotlight.includes(key)) spotlight.push(key);
     }
@@ -307,6 +309,8 @@ async function main() {
   const additions = [];
   for (const [key, p] of products) {
     if (matchedKeys.has(key) || !p.category) continue;
+    // Staat het in OrderBilly uit, dan zetten we het niet als nieuw op de kaart.
+    if (!p.available) continue;
     const { name, style, tap } = cleanName(p.raw);
     let id = slug(name) || `item-${additions.length + 1}`;
     for (let n = 2; takenIds.has(id); n++) id = `${slug(name)}-${n}`;
@@ -426,8 +430,13 @@ async function main() {
     const u = updates.get(item.id) ?? {};
     const tags = [...(u.tags ?? item.tags ?? [])];
     const isBotm = tags.includes('bier-van-de-maand');
+    // De cocktail van de maand is altijd een suggestie, ook als hij in OrderBilly
+    // niet in "Bierkes naar onze smaak" staat.
+    const isCotm = /^cocktail (van de|vd) maand/.test(norm(item.name)) && item.available !== false;
     const inSpotlight =
-      (key && spotlight.includes(key)) || (isBotm && bvdmKey && spotlight.includes(bvdmKey));
+      (key && spotlight.includes(key)) ||
+      (isBotm && bvdmKey && spotlight.includes(bvdmKey)) ||
+      isCotm;
 
     if (inSpotlight !== tags.includes('suggestie')) {
       u.tags = inSpotlight ? [...tags, 'suggestie'] : tags.filter((t) => t !== 'suggestie');
