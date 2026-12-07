@@ -339,10 +339,15 @@ async function main() {
   if (bvdm) {
     const current = highlights.beerOfTheMonth ?? {};
     // Zoek het bier op de kaart: "Corona" → "Corona Extra".
+    // Past de naam op meerdere bieren ("Gouden Carolus" → Classic, Tripel...),
+    // dan blijft het bier dat er nu staat: dat is met de hand gekozen.
     const target = norm(bvdm.name);
+    const isBier = (i) => i.category === 'bier';
+    const begintMet = (i) => norm(i.name).startsWith(`${target} `);
     const beer =
-      items.find((i) => i.category === 'bier' && norm(i.name) === target) ??
-      items.find((i) => i.category === 'bier' && norm(i.name).startsWith(`${target} `));
+      items.find((i) => isBier(i) && norm(i.name) === target) ??
+      items.find((i) => isBier(i) && begintMet(i) && norm(i.name) === norm(current.name ?? '')) ??
+      items.find((i) => isBier(i) && begintMet(i));
     const name = beer?.name ?? bvdm.name;
     const sameBeer = norm(current.name ?? '') === norm(name);
     const month = new Intl.DateTimeFormat('en-CA', {

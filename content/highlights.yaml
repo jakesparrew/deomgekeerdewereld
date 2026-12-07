@@ -28,10 +28,10 @@ hero:
     table and music from the good old days. Open every day from 1:30pm until 3am.
 
 beerOfTheMonth:
-  name: 'Gouden Carolus Classic'
+  name: 'Gouden Carolus Tripel'
   brewery: 'Het Anker'
-  style: 'Bruin'
-  abv: 8.5
+  style: 'Tripel'
+  abv: 9.0
   price: 3.50
   month: '2026-12'
 

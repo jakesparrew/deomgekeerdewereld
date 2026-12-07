@@ -351,14 +351,15 @@ items:
     abv: 8.5
     brewery: Het Anker
     image: '/images/menu/gouden-carolus-classic.jpg'
-    tags: [bier-van-de-maand]
   - id: gouden-carolus-tripel
     name: Gouden Carolus Tripel
     category: bier
     price: 5.00
     style: tripel
+    abv: 9.0
     brewery: Het Anker
     image: '/images/menu/gouden-carolus-tripel.jpg'
+    tags: [bier-van-de-maand]
   - id: gouden-carolus-whisky
     name: Gouden Carolus Whisky
     category: bier
