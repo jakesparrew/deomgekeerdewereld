@@ -70,7 +70,7 @@ intro:
     Everything behind the bar is on this list — and if something looks
     off, just ask us at the bar.
 
-updated: '2026-12-07'
+updated: '2026-12-14'
 
 items:
   # ------------------------------------------------------------------
@@ -697,6 +697,11 @@ items:
     category: alcoholvrij
     price: 10.00
     tags: [alcoholvrij]
+  - id: god
+    name: 'GOD'
+    category: alcoholvrij
+    price: 5.00
+    tags: [alcoholvrij]
 
   # ------------------------------------------------------------------
   # FRISDRANK — flesjes, sapjes en tonics
@@ -922,10 +927,6 @@ items:
     name: Straffen Choco Rum
     category: warm
     price: 8.50
-  - id: rooibos-thee
-    name: 'Rooibos Thee'
-    category: warm
-    price: 3.00
 
   # ------------------------------------------------------------------
   # SPRITZ — allemaal aan dezelfde prijs
