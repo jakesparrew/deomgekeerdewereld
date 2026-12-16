@@ -4,8 +4,7 @@
  * (route('privacy', lang) geeft /privacy/ voor zowel nl als en).
  *
  * Alles wat hier staat moet waar zijn. Wat nog niet bevestigd is, staat als
- * HTML-commentaar in de code en niet op de pagina: de hostingpartij, de
- * formulierpartij en de camera's. Zie AANLEVEREN.md, blok 3.
+ * HTML-commentaar in de code en niet op de pagina: de camera's. Zie AANLEVEREN.md, blok 3.
  */
 import Base from '../layouts/Base.astro';
 import { site, addressLine } from '../data/site';
@@ -13,8 +12,8 @@ import { route } from '../lib/i18n';
 
 const lang = 'nl' as const;
 
-const updated = '10 september 2026';
-const updatedIso = '2026-09-10';
+const updated = '16 december 2026';
+const updatedIso = '2026-12-16';
 
 const mailGeneral = site.email.general;
 const mailEvents = site.email.events;
@@ -99,7 +98,8 @@ const telHref = `tel:${site.phoneHref}`;
       <address class="ident">
         <strong>{site.legalName}</strong><br />
         {addressLine}, {site.address.countryName}<br />
-        btw {site.vat}<br />
+        ondernemings- en btw-nummer {site.vat}<br />
+        {site.rpr}<br />
         <a href={mailtoGeneral}>{mailGeneral}</a><br />
         <a href={telHref}>{site.phone}</a>
       </address>
@@ -187,7 +187,9 @@ const telHref = `tel:${site.phoneHref}`;
           <strong>Wat:</strong> we tellen de bezoeken via SuperHoreca, dat ook onze
           reservaties en eventaanvragen beheert. Dat gebeurt zonder cookies en zonder
           iets op uw toestel op te slaan. Wij zien enkel opgetelde cijfers: hoeveel
-          mensen op de agenda kijken en van welke pagina ze kwamen, niet wie.
+          mensen op de agenda kijken en van welke pagina ze kwamen, niet wie. Staat in
+          uw browser "Global Privacy Control" aan, dan wordt uw bezoek helemaal niet
+          geteld.
         </li>
         <li>
           <strong>Waarom:</strong> om te weten welke pagina's gelezen worden en welke
@@ -209,8 +211,9 @@ const telHref = `tel:${site.phoneHref}`;
       <h3 id="wat-hosting">4. De server waar deze site op staat</h3>
       <ul>
         <li>
-          <strong>Wat:</strong> deze website bestaat uit vaste bestanden die door een
-          hostingpartij worden uitgeserveerd. Zoals elke webserver houdt die
+          <strong>Wat:</strong> deze website bestaat uit vaste bestanden die door onze
+          hostingpartij Vercel Inc. (San Francisco, Verenigde Staten) worden
+          uitgeserveerd, via servers in Europa en elders. Zoals elke webserver houdt die
           kortstondig technische logs bij: uw IP-adres, welke browser ge gebruikt, het
           tijdstip, en welke pagina ge opvroeg.
         </li>
@@ -223,15 +226,16 @@ const telHref = `tel:${site.phoneHref}`;
           AVG, namelijk de veiligheid van de site.
         </li>
       </ul>
-      <!--
-        NOG IN TE VULLEN. Zet hier de naam en de vestigingsplaats van de
-        hostingpartij en hoe lang die haar serverlogs bewaart. Dat staat in het
-        contract of in de verwerkersovereenkomst. Zie AANLEVEREN.md, blok 3.
-      -->
       <p>
-        Die logs worden kort bijgehouden en daarna gewist. Wilt ge weten wie deze site
-        host en hoe lang die partij haar logs bewaart, vraag het gerust via
-        <a href={`mailto:${site.email.general}`}>{site.email.general}</a>.
+        Vercel werkt voor ons als verwerker en mag die gegevens nergens anders voor
+        gebruiken. Omdat Vercel een Amerikaans bedrijf is, kunnen die logs buiten de
+        Europese Unie terechtkomen. Dat mag, omdat Vercel gecertificeerd is onder het
+        EU-VS-gegevensprivacykader (Data Privacy Framework) en daarnaast werkt met de
+        standaardcontractbepalingen van de Europese Commissie. De logs worden kort
+        bijgehouden en daarna gewist. Meer in het
+        <a href="https://vercel.com/legal/privacy-policy" rel="noopener noreferrer"
+          >privacybeleid van Vercel</a
+        >.
       </p>
 
       <h2 id="bewaren">Hoe lang houden we het bij?</h2>
@@ -255,7 +259,7 @@ const telHref = `tel:${site.phoneHref}`;
             </tr>
             <tr>
               <th scope="row">Technische serverlogs</th>
-              <td>Kort, bij de hostingpartij — zie hierboven</td>
+              <td>Kort, bij Vercel — zie hierboven</td>
             </tr>
             <tr>
               <th scope="row">Bezoekcijfers</th>

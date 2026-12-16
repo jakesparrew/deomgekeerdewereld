@@ -7,7 +7,10 @@
 export const site = {
   name: 'De Omgekeerde Wereld',
   shortName: 'Den Omgekeerde',
-  legalName: 'De Omgekeerde Wereld SRL',
+  // Zoals in de KBO (Kruispuntbank van Ondernemingen), nagekeken december 2026.
+  legalName: 'De Omgekeerde Wereld BV',
+  /** Rechtspersonenregister: verplicht op de website van een vennootschap. */
+  rpr: 'RPR Gent, afdeling Gent',
   founded: 2014,
   url: 'https://deomgekeerdewereld.be',
 
@@ -26,7 +29,7 @@ export const site = {
     lon: 3.7270531,
   },
 
-  vat: 'BE 0804 229 473',
+  vat: 'BE 0804.229.473',
   vatRaw: '0804229473',
 
   phone: '+32 9 310 66 87',

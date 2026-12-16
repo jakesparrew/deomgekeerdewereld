@@ -34,7 +34,7 @@ const business = {
   email: site.email.general,
   priceRange: site.priceRange,
   currenciesAccepted: 'EUR',
-  vatID: site.vat.replace(/\s/g, ''),
+  vatID: `BE${site.vatRaw}`,
   description:
     lang === 'en'
       ? 'An old-school brown cafe opposite VIERNULVIER in Ghent. More than 69 beers, free pool, table football and live music. Official KAA Gent Buffalo Point. Open every day from 1:30pm until 3am.'

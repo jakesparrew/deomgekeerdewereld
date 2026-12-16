@@ -120,8 +120,17 @@ const year = 2026;
 
     <div class="site-footer__bottom">
       <p class="site-footer__legal">
-        © {year} {site.legalName} · {lang === 'en' ? 'VAT' : 'Btw'} {site.vat} ·{' '}
-        {addressLine}
+        © {year} {site.legalName} ·{' '}
+        {lang === 'en' ? 'Company and VAT number' : 'Ondernemings- en btw-nummer'} {site.vat} ·{' '}
+        {site.rpr} · {addressLine} ·{' '}
+        <a href={`mailto:${site.email.general}`}>{site.email.general}</a>
+      </p>
+      <p class="site-footer__legal">
+        {
+          lang === 'en'
+            ? 'Enjoy, drink responsibly. No alcohol under 16, no spirits under 18.'
+            : 'Geniet, drink met mate. Geen alcohol onder 16, geen sterke drank onder 18.'
+        }
       </p>
       <ul class="site-footer__legal-links">
         <li><a href={route('privacy', lang)}>{T.privacyPolicy}</a></li>
